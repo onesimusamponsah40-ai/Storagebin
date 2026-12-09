@@ -21,6 +21,44 @@ StorageBin is for the files you aren't using right now but aren't ready to delet
 - Node.js
 - Express
 
+## Installation
+
+### Requirements
+- A computer or server running Linux (or any system with Docker)
+- [Docker](https://docs.docker.com/get-docker/) with Docker Compose
+- Git
+- A Gmail account with an [App Password](https://myaccount.google.com/apppasswords) (used to send password reset codes)
+
+### Steps
+1. Download StorageBin:
+   ```bash
+   git clone https://github.com/onesimusamponsah40-ai/Storagebin.git
+   cd Storagebin
+   ```
+
+2. Create your settings file:
+   ```bash
+   cp .env.example .env
+   nano .env
+   ```
+   Enter your Gmail address and App Password, then save.
+
+3. Start StorageBin:
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. Open `http://YOUR-SERVER-IP:3000` in your browser and create an account.
+
+### Where your files are stored
+All uploads and the database are saved in the `data/` folder inside the StorageBin folder. Back up this folder to keep your files safe. Rebuilding or updating StorageBin does not delete it.
+
+### Updating
+```bash
+git pull
+docker compose up -d --build
+```
+
 ## Status
 🚧 In early development. Features are being built and tested.
 
