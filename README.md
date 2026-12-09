@@ -2,4 +2,4 @@
 A self-hosted place to store files you don't need right now.
 
 Created by **Onesimus Amponsah**
-[GitHub](https://github.com/yourusername) · [LinkedIn](your-link)
+[GitHub](https://github.com/onesimusamponsah40-ai) · [LinkedIn](https://www.linkedin.com/feed/)
