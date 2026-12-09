@@ -1,0 +1,15 @@
+# Things Docker should NOT copy into the image
+
+# Libraries get installed fresh inside the image, built for its chip
+node_modules
+
+# Secrets are passed in when the container starts, never baked into the image
+.env
+
+# Real data lives in the data/ folder outside the container
+storagebin.db
+uploads
+data
+
+# Not needed to run the app
+.git

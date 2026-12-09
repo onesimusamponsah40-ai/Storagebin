@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgot password - StorageBin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="logo">📦 Storage<span>Bin</span></a>
+      <h1>Forgot your password?</h1>
+      <p class="page-subtitle">Enter your email and we'll send you a 6-digit code.</p>
+
+      <form action="/forgot" method="POST">
+        <input type="email" name="email" placeholder="Your email" required>
+        <button type="submit">Send me a code</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="/recover">Have a recovery code instead?</a>
+        <a href="/login">← Back to log in</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

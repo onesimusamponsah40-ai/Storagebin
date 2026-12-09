@@ -1,0 +1,18 @@
+# How to run StorageBin with Docker Compose.
+# Start it with:  docker compose up -d --build
+
+services:
+  storagebin:
+    build: .                     # build the image from the Dockerfile in this folder
+    container_name: storagebin
+    restart: unless-stopped      # start on boot and restart if it crashes (like systemd did)
+    ports:
+      - "3000:3000"              # VM port 3000 -> container port 3000
+    env_file:
+      - .env                     # Gmail address and App Password
+    environment:
+      DB_PATH: /data/storagebin.db
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - ./data:/data             # the database and uploads live in ~/storagebin/data on the VM,
+                                 # so rebuilding the container never deletes anyone's files

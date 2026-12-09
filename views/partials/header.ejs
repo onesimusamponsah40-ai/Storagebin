@@ -1,0 +1,22 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="logo">📦 Storage<span>Bin</span></a>
+    <nav class="nav">
+      <% if (typeof username !== 'undefined' && username) { %>
+        <span class="hello">Hi, <%= username %></span>
+      <% } %>
+      <a href="/" class="nav-link <%= active === 'home' ? 'active' : '' %>">My Files</a>
+      <a href="/trash" class="nav-link <%= active === 'trash' ? 'active' : '' %>">🗑️ Trash</a>
+      <form action="/logout" method="POST" class="inline">
+        <button type="submit" class="btn-ghost small">Log out</button>
+      </form>
+    </nav>
+  </div>
+</header>
+
+<% if (typeof needsVerify !== 'undefined' && needsVerify) { %>
+  <div class="verify-banner">
+    📧 Please verify your email so you can reset your password if you forget it.
+    <a href="/verify?email=<%= encodeURIComponent(userEmail || '') %>">Verify now</a>
+  </div>
+<% } %>

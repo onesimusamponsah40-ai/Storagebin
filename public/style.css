@@ -1,0 +1,526 @@
+/* =========================================================
+   StorageBin styles
+   1. Colors and basics
+   2. Top bar
+   3. Page layout and cards
+   4. Forms and buttons
+   5. Folders and files
+   6. Login / sign-up pages
+   ========================================================= */
+
+/* ---------- 1. Colors and basics ---------- */
+/* Variables: define each color once, use it everywhere with var(--name) */
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-light: #eff4ff;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --green: #16a34a;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 12px rgba(16, 24, 40, 0.06);
+}
+
+* {
+  box-sizing: border-box; /* padding and borders count inside an element's width */
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 2. Top bar ---------- */
+.topbar {
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky; /* stays at the top while you scroll */
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo on the left, links on the right */
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  white-space: nowrap;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: var(--blue-light);
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.hello {
+  color: var(--muted);
+  font-size: 14px;
+  margin-right: 4px;
+}
+
+/* ---------- 3. Page layout and cards ---------- */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.page-title {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.card-header h2 {
+  font-size: 18px;
+}
+
+.count {
+  background-color: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px; /* a "pill" shape */
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 18px;
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  margin: 0;
+}
+
+/* ---------- 4. Forms and buttons ---------- */
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two equal columns side by side */
+  gap: 20px;
+}
+
+.field-row button {
+  flex-shrink: 0; /* buttons keep their size */
+}
+
+.tool h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.field-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap; /* items move to a new line on small screens */
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+select {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: white;
+  color: var(--text);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* soft blue glow */
+}
+
+input[type="file"] {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 7px 0;
+}
+
+button,
+.btn {
+  display: inline-block;
+  background-color: var(--blue);
+  color: white;
+  border: 1px solid var(--blue);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-family: inherit;
+  white-space: nowrap; /* button text stays on one line */
+  cursor: pointer;
+  transition: background-color 0.15s; /* fade the color change */
+}
+
+button:hover,
+.btn:hover {
+  background-color: var(--blue-dark);
+  text-decoration: none;
+}
+
+/* Outline buttons: white with a colored border */
+.btn-ghost {
+  background-color: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg);
+}
+
+.danger {
+  background-color: var(--red);
+  border-color: var(--red);
+}
+
+.danger:hover {
+  background-color: #b91c1c;
+}
+
+.btn-ghost.danger {
+  background-color: white;
+  color: var(--red);
+  border-color: #fecaca;
+}
+
+.btn-ghost.danger:hover {
+  background-color: var(--red-light);
+}
+
+.small {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.inline {
+  display: inline;
+  margin: 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- 5. Folders and files ---------- */
+.folder {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow: hidden; /* keeps the rounded corners on the inner rows */
+}
+
+.folder:last-child {
+  margin-bottom: 0;
+}
+
+.folder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fafbfd;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.folder-name {
+  font-weight: 600;
+}
+
+.folder-meta {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.file-row:last-child {
+  border-bottom: none;
+}
+
+.file-row:hover {
+  background-color: #fafbfd;
+}
+
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis; /* long names end with "..." instead of breaking the layout */
+  white-space: nowrap;
+  margin-right: 12px;
+}
+
+.file-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.folder-empty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 10px 14px;
+}
+
+.danger-zone {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- 6. Login / sign-up pages ---------- */
+.auth-page {
+  min-height: 100vh; /* full screen height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+.auth-card .logo {
+  display: block;
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.auth-card h1 {
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.auth-card .page-subtitle {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column; /* stack the inputs */
+  gap: 12px;
+}
+
+.auth-card button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.auth-links {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rules {
+  background-color: var(--bg);
+  border-radius: 8px;
+  padding: 10px 14px 10px 30px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.code-box {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-align: center;
+  background-color: var(--blue-light);
+  color: var(--blue);
+  border: 2px dashed var(--blue);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 14px 0;
+}
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width: 640px) {
+  .tools {
+    grid-template-columns: 1fr; /* stack the two tools */
+  }
+
+  .file-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hello {
+    display: none;
+  }
+
+  .topbar-inner {
+    padding: 10px 14px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .nav {
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+
+  .field-row > * {
+    flex: 1 1 100%; /* each input and button takes a full row */
+  }
+
+  .folder-head {
+    gap: 10px;
+  }
+}
+
+
+/* green info box, like "we sent you a code" */
+.notice {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+/* yellow bar under the top bar: "please verify your email" */
+.verify-banner {
+  background-color: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+  color: #92400e;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.verify-banner a {
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+/* small photo previews in the file list */
+.thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;      /* fill the square without stretching the photo */
+  border-radius: 6px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background-color: var(--bg);
+}
+
+.file-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

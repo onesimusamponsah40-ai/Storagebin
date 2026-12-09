@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your recovery code - StorageBin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="logo">📦 Storage<span>Bin</span></a>
+      <h1>Account created! 🎉</h1>
+      <p class="page-subtitle">Here is your recovery code:</p>
+
+      <div class="code-box"><%= code %></div>
+
+      <p class="hint"><strong>Write this down and keep it somewhere safe.</strong>
+        You'll need it if you ever forget your password, and you won't be able to see it again.</p>
+
+      <div class="notice">📧 We also sent a 6-digit code to <strong><%= email %></strong> to verify your email.</div>
+
+      <a href="/verify?email=<%= encodeURIComponent(email) %>" class="btn" style="width:100%; text-align:center; margin-top:8px;">Next: verify my email</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<%
+  // Files whose whole folder is in the Trash get shown under that folder.
+  // Files that were trashed on their own (their folder is still active) get their own list.
+  const trashedFolderIds = folders.map(folder => folder.id);
+  const looseFiles = files.filter(file => !trashedFolderIds.includes(file.folder_id));
+%>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trash - StorageBin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/header', { active: 'trash' }) %>
+
+  <main class="container">
+    <h1 class="page-title">🗑️ Trash</h1>
+    <p class="page-subtitle">Restore anything you deleted by mistake, or empty the Trash to delete it for good.</p>
+
+    <% if (folders.length === 0 && files.length === 0) { %>
+      <div class="card">
+        <p class="empty">The Trash is empty. 🎉</p>
+      </div>
+    <% } %>
+
+    <% if (folders.length > 0) { %>
+      <section class="card">
+        <div class="card-header">
+          <h2>📁 Deleted folders</h2>
+          <span class="count"><%= folders.length %></span>
+        </div>
+
+        <% folders.forEach(folder => { %>
+          <% const folderFiles = files.filter(file => file.folder_id === folder.id); %>
+          <div class="folder">
+            <div class="folder-head">
+              <span class="folder-name">📁 <%= folder.name %>
+                <span class="folder-meta"><%= folderFiles.length %> <%= folderFiles.length === 1 ? 'file' : 'files' %></span>
+              </span>
+              <form action="/folders/<%= folder.id %>/restore" method="POST" class="inline">
+                <button type="submit" class="btn-ghost small">↩️ Restore folder</button>
+              </form>
+            </div>
+            <% folderFiles.forEach(file => { %>
+              <div class="file-row">
+                <span class="file-name">📄 <%= file.name %></span>
+              </div>
+            <% }) %>
+          </div>
+        <% }) %>
+      </section>
+    <% } %>
+
+    <% if (looseFiles.length > 0) { %>
+      <section class="card">
+        <div class="card-header">
+          <h2>📄 Deleted files</h2>
+          <span class="count"><%= looseFiles.length %></span>
+        </div>
+        <div class="folder">
+          <% looseFiles.forEach(file => { %>
+            <div class="file-row">
+              <span class="file-name">📄 <%= file.name %></span>
+              <form action="/restore/<%= file.id %>" method="POST" class="inline">
+                <button type="submit" class="btn-ghost small">↩️ Restore</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+
+    <% if (folders.length > 0 || files.length > 0) { %>
+      <div class="danger-zone">
+        <form action="/empty-trash" method="POST" class="inline"
+          onsubmit="return confirm('Permanently delete everything in the Trash? This cannot be undone.')">
+          <button type="submit" class="danger">Empty Trash</button>
+        </form>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

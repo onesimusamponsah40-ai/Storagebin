@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your email - StorageBin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="logo">📦 Storage<span>Bin</span></a>
+
+      <% if (typeof done !== 'undefined' && done) { %>
+        <h1>Email verified! ✅</h1>
+        <p class="page-subtitle">You can now reset your password by email if you ever forget it.</p>
+        <a href="/" class="btn" style="width:100%; text-align:center;">Go to my files</a>
+      <% } else { %>
+        <h1>Verify your email</h1>
+        <p class="page-subtitle">We sent a 6-digit code to your email. Enter it below.</p>
+
+        <% if (notice) { %>
+          <div class="notice"><%= notice %></div>
+        <% } %>
+
+        <form action="/verify" method="POST">
+          <input type="email" name="email" placeholder="Your email" value="<%= email %>" required>
+          <input type="text" name="code" placeholder="6-digit code" required
+            inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+            autocomplete="one-time-code"
+            title="The 6-digit code from your email">
+          <button type="submit">Verify email</button>
+        </form>
+
+        <form action="/verify/resend" method="POST" style="margin-top: 12px;">
+          <input type="hidden" name="email" value="<%= email %>">
+          <button type="submit" class="btn-ghost">Send me a new code</button>
+        </form>
+
+        <div class="auth-links">
+          <a href="/">Skip for now</a>
+        </div>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

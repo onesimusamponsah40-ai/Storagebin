@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up - StorageBin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="logo">📦 Storage<span>Bin</span></a>
+      <h1>Create your account</h1>
+      <p class="page-subtitle">Free storage for the files you don't need right now.</p>
+
+      <form action="/signup" method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="email" name="email" placeholder="Email (for password resets)" required>
+        <input type="password" name="password" placeholder="Password" required
+          minlength="8"
+          pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+          title="At least 8 characters, with an uppercase letter, a lowercase letter, a number, and a symbol">
+        <button type="submit">Sign up</button>
+      </form>
+
+      <ul class="rules">
+        <li>At least 8 characters</li>
+        <li>An uppercase and a lowercase letter</li>
+        <li>A number (0–9)</li>
+        <li>A symbol (like ! @ # $)</li>
+      </ul>
+
+      <div class="auth-links">
+        <span class="hint">Already have an account? <a href="/login">Log in</a></span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

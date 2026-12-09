@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use a recovery code - StorageBin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="logo">📦 Storage<span>Bin</span></a>
+      <h1>Use your recovery code</h1>
+      <p class="page-subtitle">Use the recovery code you got when you signed up.</p>
+
+      <form action="/recover" method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="text" name="code" placeholder="Recovery code" required autocomplete="off">
+        <input type="password" name="newPassword" placeholder="New password" required
+          minlength="8"
+          pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+          title="At least 8 characters, with an uppercase letter, a lowercase letter, a number, and a symbol">
+        <button type="submit">Reset password</button>
+      </form>
+
+      <ul class="rules">
+        <li>At least 8 characters</li>
+        <li>An uppercase and a lowercase letter</li>
+        <li>A number (0–9)</li>
+        <li>A symbol (like ! @ # $)</li>
+      </ul>
+
+      <div class="auth-links">
+        <a href="/forgot">Reset with email instead</a>
+        <a href="/login">← Back to log in</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

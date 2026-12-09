@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - StorageBin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="logo">📦 Storage<span>Bin</span></a>
+      <h1>Welcome back</h1>
+      <p class="page-subtitle">Log in to see your files.</p>
+
+      <form action="/login" method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Log in</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="/forgot">Forgot password?</a>
+        <span class="hint">No account? <a href="/signup">Sign up</a></span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

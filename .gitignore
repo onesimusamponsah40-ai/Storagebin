@@ -1,0 +1,11 @@
+# Files Git should never track or upload to GitHub
+
+# Libraries: anyone can get these with "npm install"
+node_modules/
+
+# Secrets: the Gmail App Password lives here
+.env
+
+# Real user data
+storagebin.db
+uploads/

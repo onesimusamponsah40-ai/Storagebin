@@ -1,0 +1,131 @@
+<%
+  // The three sections. Each one has a key (saved in the database) and a label (shown on the page).
+  const sections = [
+    { key: 'photos', label: '📷 Photos' },
+    { key: 'documents', label: '📄 Documents' },
+    { key: 'other', label: '📦 Other' }
+  ];
+
+  // Pick an icon based on the end of the file name
+  function fileIcon(name) {
+    const ext = name.split('.').pop().toLowerCase();
+    if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic', 'heif', 'bmp', 'svg'].includes(ext)) return '🖼️';
+    if (['pdf'].includes(ext)) return '📕';
+    if (['doc', 'docx', 'pages', 'txt', 'rtf', 'md', 'odt'].includes(ext)) return '📝';
+    if (['xls', 'xlsx', 'csv', 'numbers', 'ods'].includes(ext)) return '📊';
+    if (['ppt', 'pptx', 'key', 'odp'].includes(ext)) return '📽️';
+    if (['mp4', 'mov', 'avi', 'mkv'].includes(ext)) return '🎬';
+    if (['mp3', 'wav', 'm4a'].includes(ext)) return '🎵';
+    if (['zip', 'rar', '7z'].includes(ext)) return '🗜️';
+    return '📄';
+  }
+%>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Files - StorageBin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/header', { active: 'home' }) %>
+
+  <main class="container">
+    <h1 class="page-title">My Files</h1>
+    <p class="page-subtitle">Store the files you don't need right now, and get them back anytime.</p>
+
+    <div class="card tools">
+      <div class="tool">
+        <h3>📁 New folder</h3>
+        <form action="/folders" method="POST" class="field-row">
+          <input type="text" name="folderName" placeholder="Folder name" required>
+          <select name="section" required>
+            <option value="" disabled selected>Section</option>
+            <% sections.forEach(section => { %>
+              <option value="<%= section.key %>"><%= section.label %></option>
+            <% }) %>
+          </select>
+          <button type="submit">Create</button>
+        </form>
+      </div>
+
+      <div class="tool">
+        <h3>⬆️ Upload a file</h3>
+        <form action="/upload" method="POST" enctype="multipart/form-data" class="field-row">
+          <select name="folderId" required>
+            <option value="" disabled selected>Choose a folder</option>
+            <% sections.forEach(section => { %>
+              <optgroup label="<%= section.label %>">
+                <% folders.filter(folder => folder.section === section.key).forEach(folder => { %>
+                  <option value="<%= folder.id %>"><%= folder.name %></option>
+                <% }) %>
+              </optgroup>
+            <% }) %>
+          </select>
+          <input type="file" name="uploadedFile" required>
+          <button type="submit">Upload</button>
+        </form>
+      </div>
+    </div>
+
+    <% sections.forEach(section => { %>
+      <% const sectionFolders = folders.filter(folder => folder.section === section.key); %>
+      <section class="card">
+        <div class="card-header">
+          <h2><%= section.label %></h2>
+          <span class="count"><%= sectionFolders.length %> <%= sectionFolders.length === 1 ? 'folder' : 'folders' %></span>
+        </div>
+
+        <% if (sectionFolders.length === 0) { %>
+          <p class="empty">No folders here yet. Create one above.</p>
+        <% } %>
+
+        <% sectionFolders.forEach(folder => { %>
+          <% const folderFiles = files.filter(f => f.folder_id === folder.id); %>
+          <div class="folder">
+            <div class="folder-head">
+              <span class="folder-name">📁 <%= folder.name %>
+                <span class="folder-meta"><%= folderFiles.length %> <%= folderFiles.length === 1 ? 'file' : 'files' %></span>
+              </span>
+              <form action="/folders/<%= folder.id %>/delete" method="POST" class="inline"
+                onsubmit="return confirm('Move this folder and everything in it to the Trash?')">
+                <button type="submit" class="btn-ghost danger small">Delete folder</button>
+              </form>
+            </div>
+
+            <% if (folderFiles.length === 0) { %>
+              <div class="folder-empty">This folder is empty.</div>
+            <% } %>
+
+            <% folderFiles.forEach(file => { %>
+              <% const ext = ('.' + file.name.split('.').pop()).toLowerCase(); %>
+              <% const canView = viewableExtensions.includes(ext); %>
+              <% const isImage = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'].includes(ext); %>
+              <div class="file-row">
+                <span class="file-name">
+                  <% if (isImage) { %>
+                    <a href="/view/<%= file.id %>" target="_blank"><img class="thumb" src="/view/<%= file.id %>" alt="" loading="lazy"></a>
+                  <% } else { %>
+                    <%= fileIcon(file.name) %>
+                  <% } %>
+                  <%= file.name %>
+                </span>
+                <div class="file-actions">
+                  <% if (canView) { %>
+                    <a href="/view/<%= file.id %>" target="_blank" class="btn btn-ghost small">View</a>
+                  <% } %>
+                  <a href="/download/<%= file.id %>" class="btn btn-ghost small">Download</a>
+                  <form action="/trash/<%= file.id %>" method="POST" class="inline">
+                    <button type="submit" class="btn-ghost danger small">Move to Trash</button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% }) %>
+      </section>
+    <% }) %>
+  </main>
+</body>
+</html>
