@@ -14,5 +14,5 @@ services:
       DB_PATH: /data/storagebin.db
       UPLOAD_DIR: /data/uploads
     volumes:
-      - ./data:/data             # the database and uploads live in ~/storagebin/data on the VM,
+      - ${DATA_DIR:-./data}:/data             # the database and uploads live in ~/storagebin/data on the VM,
                                  # so rebuilding the container never deletes anyone's files
