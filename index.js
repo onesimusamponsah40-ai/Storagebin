@@ -1,4 +1,8 @@
 require('dotenv').config(); // loads secrets from the .env file into process.env
+if (!process.env.SESSION_SECRET) {
+  console.error('SESSION_SECRET is missing. Add it to the .env file.');
+  process.exit(1);
+}
 const express = require('express');
 const db = require('./database.js');
 const multer = require('multer');
@@ -77,7 +81,7 @@ const MAX_TRIES = 5;
 app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
 app.use(session({
-  secret: 'storagebin-secret-change-me',
+    secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false
 }));
@@ -379,23 +383,39 @@ app.get('/login', (req, res) => {
 });
 
 app.post('/login', (req, res) => {
-  const username = req.body.username;
+  // req.body can be missing, and a field can be missing or not plain text
+  // (like a list), so only accept real text before doing anything with it.
+  const body = req.body || {};
+  const username = typeof body.username === 'string' ? body.username : '';
+  const password = typeof body.password === 'string' ? body.password : '';
+
+  if (username === '' || password === '') {
+    return res.send('Please enter your username and password');
+  }
 
   db.get('SELECT * FROM users WHERE username = ?', [username], async (err, user) => {
-    if (!user) {
-      return res.send('Wrong username or password');
-    }
+    // This code runs later, inside a database callback, where Express can't catch
+    // errors for us. An uncaught error here would crash the whole app, so catch it.
+    try {
+      if (err) throw err;
+      if (!user) {
+        return res.send('Wrong username or password');
+      }
 
-    const match = await bcrypt.compare(req.body.password, user.password_hash);
-    if (!match) {
-      return res.send('Wrong username or password');
-    }
+      const match = await bcrypt.compare(password, user.password_hash);
+      if (!match) {
+        return res.send('Wrong username or password');
+      }
 
-    req.session.userId = user.id;
-    req.session.username = user.username;
-    req.session.email = user.email;
-    req.session.needsVerify = Boolean(user.email) && !user.email_verified;
-    res.redirect('/');
+      req.session.userId = user.id;
+      req.session.username = user.username;
+      req.session.email = user.email;
+      req.session.needsVerify = Boolean(user.email) && !user.email_verified;
+      res.redirect('/');
+    } catch (error) {
+      console.error('Login failed:', error.message);
+      res.status(500).send('Something went wrong. Please try again.');
+    }
   });
 });
 
@@ -572,6 +592,11 @@ app.post('/reset', (req, res) => {
   });
 });
 
-app.listen(3000, () => {
+// app.listen() gives back the web server, so we keep it in a variable to change its settings
+const server = app.listen(3000, () => {
   console.log('StorageBin running on port 3000');
 });
+
+// Node cuts off any request that takes longer than 5 minutes. Big files over Wi-Fi
+// can take longer than that to upload, so allow up to 2 hours instead.
+server.requestTimeout = 2 * 60 * 60 * 1000; // 2 hours, in milliseconds
